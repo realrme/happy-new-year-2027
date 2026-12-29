@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Happy New Year 2027</title>
+<meta name="claude:search" content="A mobile New Year greeting page with painted ceramic tiles above a full-screen pixel grid. Tap anywhere for pixel fireworks, drag to lead a pixel trail, and press the button to open a message while a small bunny peeks over a tiled border.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'Gaegu','Comic Sans MS',ui-rounded,cursive;background:#eff2ef;color:#1d2a4a;overflow:hidden;user-select:none;-webkit-user-select:none}
+main{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{flex:none;text-align:center;padding:0 20px}
+#wall{display:block;margin:0 -20px 18px;width:calc(100% + 40px);height:calc(env(safe-area-inset-top) + 2 * min(100vw / 7, 7.5vh));background:#8d877d;touch-action:none;border-bottom:4px solid #1f3f8f}
+h1{font-size:clamp(28px,min(9vw,5vh),52px);line-height:1.25;font-weight:600}
+p.sub{margin-top:8px;color:#5b6478;font-size:14px}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;padding:13px 30px;background:#1f3f8f;box-shadow:0 4px 14px #1f3f8f55;color:#fff;margin-top:16px}
+#peek{display:block;width:120px;height:80px;margin:auto auto 0;flex:none}
+#line{height:24px;flex:none;background:#8d877d center/auto 100%;border-top:2px solid #1f3f8f;border-bottom:2px solid #1f3f8f}
+#stage{position:relative;height:42%;flex:none;touch-action:none;background:#eff2ef linear-gradient(#e2e6e2 1px,transparent 1px) 0 0/10px 10px}
+#stage::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#e2e6e2 1px,transparent 1px) 0 0/10px 10px}
+canvas#c{position:absolute;inset:0;width:100%;height:100%;z-index:1}
+#hint{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 14px);text-align:center;font-size:13px;color:#1d2a4a;z-index:2;pointer-events:none}
+#hint span{background:#f8f5eee6;padding:5px 12px;border-radius:999px}
+#card{position:fixed;inset:0;z-index:5;background:rgba(13,17,23,.2);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 20px}
+#card.on{display:flex}
+#card div{background:#fbf8f1;border:6px double #1f3f8f;border-radius:14px;padding:22px 18px;box-shadow:0 8px 30px #0003;max-width:360px;width:100%;text-align:center;max-height:54dvh;overflow:auto}
+#card h2{font-size:24px;margin-bottom:12px}
+#card p{font-size:14px;line-height:1.8;white-space:pre-line}
+#card small{display:block;margin-top:14px;color:#5b6478}
+body{background:#fff;touch-action:none}
+#stage{flex:1;height:auto;min-height:0;background:#f1f3f0 linear-gradient(#e7eae6 1px,transparent 1px) 0 0/10px 10px}
+#stage::after{content:'';display:block;position:absolute;inset:0;background:linear-gradient(90deg,#e7eae6 1px,transparent 1px) 0 0/10px 10px}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;z-index:10;pointer-events:none}
+#peek{margin-top:clamp(0px,3vh,28px)}
+#hint{z-index:1}
+h1{font-weight:700;font-size:clamp(34px,min(11vw,6vh),60px);line-height:1.1}
+p.sub{font-size:18px}
+button{font-size:21px;font-weight:700;color:#1d2a4a;background:#ffd86b;border:3px solid #1d2a4a;border-radius:34px 18px 30px 20px/20px 30px 18px 34px;box-shadow:4px 5px 0 #1d2a4a}
+#open{animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{rotate:0deg}76%{rotate:-4deg}82%{rotate:4deg}88%{rotate:-2deg}}
+button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
+#card div{border:3px solid #1d2a4a;border-radius:26px 44px 22px 40px/40px 22px 44px 26px;box-shadow:6px 8px 0 #1d2a4a44;padding:24px 12px}
+#card p{font-size:17px;line-height:1.5;letter-spacing:-.2px;text-wrap:balance}
+#card h2{font-size:28px;line-height:1.15}
+#card small{font-size:16px}
+#hint span{font-size:17px;border:2px solid #1d2a4a;border-radius:20px 12px 18px 10px/10px 18px 12px 20px}
+#peek{overflow:visible;cursor:pointer;filter:url(#boil)}
+#peek.hop{animation:hop .6s ease-out}
+@keyframes hop{30%{translate:0 -34px;scale:.94 1.08}60%{translate:0 0;scale:1.08 .92}80%{translate:0 -8px}}
+.doodle{display:block;margin:0 auto;width:170px;height:16px;filter:url(#boil)}
+#say{position:fixed;z-index:11;pointer-events:none;background:#fff;border:2.5px solid #1d2a4a;border-radius:50% 45% 50% 48%;padding:6px 16px;font-size:19px;font-weight:700;opacity:0;translate:0 8px;transition:.2s}
+#say.on{opacity:1;translate:0 0}
+#title{position:relative;isolation:isolate}
+#run{position:absolute;left:-20px;top:50%;translate:0 -50%;width:calc(100% + 40px);height:66px;z-index:-1;opacity:.28}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="boil" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence id="noise" type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></svg>
+<div id="say"></div>
+<main>
+<header>
+  <canvas id="wall"></canvas>
+  <div id="title"><canvas id="run" aria-label="2027"></canvas><h1>Happy New Year,<br>nong <span style="color:#d39b0b">Anfield</span></h1></div>
+  <svg class="doodle" viewBox="0 0 170 16" aria-hidden="true"><path d="M4 10Q20 2 34 9T64 9T94 8T124 10T166 6" fill="none" stroke="#e58a6f" stroke-width="3.5" stroke-linecap="round"/></svg>
+  <p class="sub" id="count"></p>
+  <button id="open">Open me ♡</button>
+</header>
+<svg id="peek" viewBox="0 0 120 80" aria-hidden="true">
+  <g fill="#fffaf0" stroke="#1f3f8f" stroke-width="3">
+    <ellipse cx="42" cy="27" rx="10" ry="25" transform="rotate(-10 42 27)"/>
+    <ellipse cx="78" cy="27" rx="10" ry="25" transform="rotate(10 78 27)"/>
+    <ellipse cx="60" cy="74" rx="38" ry="32"/>
+  </g>
+  <g fill="#e58a6f"><ellipse cx="42" cy="26" rx="4" ry="15" transform="rotate(-10 42 26)"/><ellipse cx="78" cy="26" rx="4" ry="15" transform="rotate(10 78 26)"/><circle cx="34" cy="71" r="6"/><circle cx="86" cy="71" r="6"/></g>
+  <g id="eyes" fill="#1f3f8f"><circle cx="48" cy="62" r="5"/><circle cx="72" cy="62" r="5"/></g>
+  <path d="M55 71q5 5 10 0" fill="none" stroke="#1f3f8f" stroke-width="2.5" stroke-linecap="round"/>
+  <g transform="translate(86 45)"><g fill="#e3a21a" stroke="#1f3f8f" stroke-width="1.5"><circle cy="-6" r="5"/><circle cx="6" r="5"/><circle cy="6" r="5"/><circle cx="-6" r="5"/></g><circle r="4" fill="#c0452f"/></g>
+</svg>
+<div id="line"></div>
+<section id="stage"><div id="hint"><span>tap anywhere ✨ and boop the bunny!</span></div></section>
+</main>
+<canvas id="c"></canvas>
+<div id="card"><div>
+  <h2 id="to"></h2><p id="msg"></p><small id="from"></small>
+  <button id="close">Close</button>
+</div></div>
+<script>
+// ===== Edit these 3 lines =====
+const TO = "Happy New Year, sweetheart";
+const MESSAGE = "Thank you for adding so much color to my year.\nI hope the new one brings you good health\nand lots of reasons to smile.\nI can't wait to keep holding your hand.\nI love you.";
+const FROM = "from someone who always misses you";
+// ==============================
+const $=id=>document.getElementById(id);
+$('to').textContent=TO;$('msg').textContent=MESSAGE;$('from').textContent=FROM;
+
+function tick(){
+  const d=new Date(2027,0,1)-new Date();
+  if(d<=0){$('count').textContent='🎉 Happy New Year 2027 🎉';return}
+  const s=Math.floor(d/1000),p=n=>String(n).padStart(2,'0'),days=Math.floor(s/86400);
+  $('count').textContent=`${days}d ${p(Math.floor(s/3600)%24)}:${p(Math.floor(s/60)%60)}:${p(s%60)} until 2027`;
+}
+tick();setInterval(tick,1000);
+
+const cv=$('c'),x=cv.getContext('2d'),stage=$('stage'),wall=$('wall'),wx=wall.getContext('2d');
+const INK='#2a2a33',CREAM='#f3ead6',RED='#c0452f',YEL='#e3a21a',BLUE='#2f7f9e',NAVY='#1f2f6b',GRN='#5f7d5a';
+const PLAIN=['#dfe6e3','#b9c9c0','#c9d6dd','#e8ddc6','#d9b9a2','#cfd3cc','#aebfc9'];
+const COL=[BLUE,GRN,RED,YEL,NAVY,'#54aeff','#e58a6f','#9b7fd1'];
+let W,H,WW,WH,S,tiles=[];
+// วาดลายกระเบื้องเอง 4 แบบ
+const jit=n=>(Math.random()-.5)*n;
+function shape(g,fill){g.fillStyle=fill;g.fill();g.strokeStyle=INK;g.lineWidth=2.2;g.lineJoin=g.lineCap='round';g.stroke();
+  g.save();g.translate(jit(2.6),jit(2.6));g.lineWidth=1;g.stroke();g.restore()}   // ขีดซ้ำให้เหมือนวาดมือ
+function oval(g,cx,cy,rx,ry,a,f){g.beginPath();const c=Math.cos(a),n=Math.sin(a);
+  for(let i=0;i<=14;i++){const t=i/14*6.6,px=Math.cos(t)*(rx+jit(2.4)),py=Math.sin(t)*(ry+jit(2.4)),X=cx+px*c-py*n,Y=cy+px*n+py*c;i?g.lineTo(X,Y):g.moveTo(X,Y)}
+  shape(g,f)}
+const MOTIF=[
+  g=>{for(let i=0;i<4;i++){const a=i*Math.PI/2;oval(g,50+Math.cos(a)*19,50+Math.sin(a)*19,18,10,a,BLUE);oval(g,50+Math.cos(a+.785)*36,50+Math.sin(a+.785)*36,9,5,a+.785,GRN)}oval(g,50,50,10,10,0,YEL)},
+  g=>{for(let i=0;i<8;i++){const a=i*Math.PI/4;oval(g,50+Math.cos(a)*25,50+Math.sin(a)*25,15,7,a,i%2?YEL:RED)}oval(g,50,50,13,13,0,NAVY);oval(g,50,50,4,4,0,CREAM)},
+  g=>{g.beginPath();g.moveTo(14,86);g.bezierCurveTo(5,30,70,10,74,44);g.bezierCurveTo(76,66,44,68,44,48);g.lineCap='round';g.strokeStyle=INK;g.lineWidth=10;g.stroke();g.strokeStyle=GRN;g.lineWidth=6;g.stroke();oval(g,30,22,14,7,-.7,RED);oval(g,80,70,15,8,.8,YEL);oval(g,54,83,13,6,-.2,BLUE);oval(g,86,20,6,6,0,NAVY)},
+  g=>{g.beginPath();g.moveTo(50,84);g.bezierCurveTo(8,66,22,22,36,20);g.quadraticCurveTo(40,38,50,42);g.quadraticCurveTo(60,38,64,20);g.bezierCurveTo(78,22,92,66,50,84);shape(g,RED);oval(g,50,62,7,15,0,YEL);oval(g,50,20,6,11,0,BLUE);oval(g,19,84,13,6,.5,GRN);oval(g,81,84,13,6,-.5,GRN)}
+];
+function glaze(g){const l=g.createLinearGradient(0,0,100,100);l.addColorStop(0,'#ffffff66');l.addColorStop(.35,'#ffffff00');l.addColorStop(1,'#00000022');g.fillStyle=l;g.fillRect(0,0,100,100);g.strokeStyle='#ffffffaa';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(9,36);g.quadraticCurveTo(10,11,38,8);g.stroke()}
+function bake(draw,bg){const c=document.createElement('canvas'),px=Math.ceil(S*(devicePixelRatio||1));c.width=c.height=px;const g=c.getContext('2d');g.scale(px/100,px/100);g.fillStyle=bg;g.fillRect(0,0,100,100);if(draw){draw(g);for(const[cx,cy]of[[0,0],[100,0],[0,100],[100,100]])oval(g,cx,cy,13,13,0,NAVY)}glaze(g);return c}
+
+
+function fit(el,g){const r=devicePixelRatio||1,w=el.clientWidth,h=el.clientHeight;el.width=w*r;el.height=h*r;g.setTransform(r,0,0,r,0,0);return[w,h]}
+function size(){
+  [W,H]=fit(cv,x);[WW,WH]=fit(wall,wx);
+  S=WW/7;const rows=Math.ceil(WH/S),frames=[0,1,2].map(()=>MOTIF.map(m=>bake(m,CREAM))),art=frames[0],plain=PLAIN.map(c=>bake(null,c));
+  tiles=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<7;i++){
+    const on=(i+j)%2===0;   // เริ่มแบบสลับลายเหมือนตาหมากรุก
+    tiles.push({x:i*S,y:WH-(rows-j)*S,p:plain[(i*3+j*5)%plain.length],m:frames.map(f=>f[(i+j*2)%4]),on,v:on?1:0});
+  }
+  // แถบกระเบื้องด้านล่าง ใช้ลายเดียวกับด้านบน
+  const strip=document.createElement('canvas'),n=art[0].width,gap=Math.max(2,Math.round(n/30));
+  strip.width=(n+gap)*4;strip.height=n;const g=strip.getContext('2d');
+  art.forEach((a,i)=>g.drawImage(a,i*(n+gap),0));
+  $('line').style.backgroundImage=`url(${strip.toDataURL()})`;
+}
+addEventListener('resize',size);size();
+
+const dots=Array.from({length:22},(_,i)=>({x:W/2,y:H/2,c:COL[i%COL.length]}));
+let finger=null,last=-9999,sparks=[],heartUntil=0,walked=0;
+// หัวใจพิกเซลอยู่ในพื้นที่ว่างเหนือกระต่าย
+const heart=a=>{const st=stage.getBoundingClientRect(),
+  top=$('card').classList.contains('on')?Math.max(st.top,$('card').firstElementChild.getBoundingClientRect().bottom):st.top,
+  bot=st.bottom-48,k=Math.max(1.5,Math.min(W/44,(bot-top-16)/32)),cy=(top+bot)/2;
+  return{x:W/2+k*16*Math.sin(a)**3,y:cy-2-k*(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))}};
+
+function look(px,py){
+  const r=$('peek').getBoundingClientRect(),dx=px-(r.left+r.width/2),dy=py-(r.top+r.height*.75),m=Math.hypot(dx,dy)||1;
+  $('eyes').setAttribute('transform',`translate(${dx/m*4} ${dy/m*3})`);
+}
+// หัวใจ ดาว ดอกไม้ แบบวาดมือ ที่กระเด็นออกมากับพลุ
+let pops=[];
+const DOODLE=[
+  g=>{g.moveTo(0,8);g.bezierCurveTo(-18,-4,-8,-16,0,-6);g.bezierCurveTo(9,-17,18,-3,1,9)},
+  g=>{for(let i=0;i<=5;i++){const a=i*2.513-1.57;g[i?'lineTo':'moveTo'](Math.cos(a)*12+jit(2),Math.sin(a)*12+jit(2))}},
+  g=>{for(let i=0;i<5;i++){const a=i*1.257;g.moveTo(Math.cos(a)*13,Math.sin(a)*13);g.arc(Math.cos(a)*8,Math.sin(a)*8,5,a,a+6.4)}},
+  g=>{for(let i=0;i<=30;i++){const a=i/3,d=i/2.4;g[i?'lineTo':'moveTo'](Math.cos(a)*d,Math.sin(a)*d)}}
+];
+function burst(px,py,n=28){
+  if(pops.length<40)for(let i=0;i<4;i++){const a=Math.random()*7,v=1.5+Math.random()*2;pops.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,a:jit(1),l:1,k:Math.random()*4|0,c:[RED,YEL,BLUE,'#e58a6f'][i]})}
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,v=1.5+Math.random()*3;sparks.push({x:px,y:py,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:COL[Math.random()*COL.length|0]})}
+}
+const flipOne=()=>{const off=tiles.filter(t=>!t.on);if(off.length)off[Math.random()*off.length|0].on=true};
+function move(e){
+  const r=cv.getBoundingClientRect(),p={x:e.clientX-r.left,y:e.clientY-r.top};
+  if(finger&&(walked+=Math.hypot(p.x-finger.x,p.y-finger.y))>240){walked=0;flipOne()}  // ลากครบระยะ พลิกกระเบื้อง 1 แผ่น
+  finger=p;last=performance.now();look(e.clientX,e.clientY);
+}
+// แตะตรงไหนก็มีพลุ ลากตรงไหนพิกเซลก็ตาม
+addEventListener('pointerdown',e=>{finger=null;move(e);burst(finger.x,finger.y);flipOne()});
+addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')move(e)});
+wall.addEventListener('pointerdown',e=>{const r=wall.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;for(const t of tiles)if(px>=t.x&&px<t.x+S&&py>=t.y&&py<t.y+S)t.on=!t.on});
+
+// เส้นดุ๊กดิ๊ก
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=1;setInterval(()=>$('noise').setAttribute('seed',k=k%3+1),220)}
+// แตะกระต่าย
+const WORDS=['boop!','hehe ♡','love you!','hug me?','yay 2027!','miss you~'];let wi=0,sayT;
+$('peek').addEventListener('pointerdown',()=>{
+  const p=$('peek'),b=p.getBoundingClientRect(),say=$('say');
+  p.classList.remove('hop');void p.getBoundingClientRect();p.classList.add('hop');
+  say.textContent=WORDS[wi++%WORDS.length];say.style.left=Math.min(b.right-22,innerWidth-120)+'px';say.style.top=(b.top-24)+'px';say.classList.add('on');
+  clearTimeout(sayT);sayT=setTimeout(()=>say.classList.remove('on'),1400);
+});
+
+$('open').onclick=()=>{
+  $('card').classList.add('on');heartUntil=performance.now()+9000;last=-9999;
+  tiles.forEach((t,i)=>setTimeout(()=>t.on=true,i*50));
+  [0,300,600].forEach(d=>setTimeout(()=>burst(Math.random()*W,Math.random()*H*.7,36),d));
+};
+$('close').onclick=()=>$('card').classList.remove('on');
+
+// พิกเซลกะพริบกระจายเต็มจอ
+const spawn=d=>Object.assign(d,{x:Math.random()*W,y:Math.random()*H,t:d.t===undefined?Math.random():0,sp:.003+Math.random()*.006,c:COL[Math.random()*COL.length|0]});
+const stars=Array.from({length:110},()=>spawn({}));
+const sq=(px,py,c)=>{x.fillStyle=c;x.fillRect(Math.round(px/10)*10+1,Math.round(py/10)*10+1,8,8)};
+// 2027 ตัวพิกเซลจาง ๆ วิ่งหลังหัวข้อ
+const run=$('run'),rx=run.getContext('2d');
+const FONT={2:['1111','0001','0001','1111','1000','1000','1111'],0:['1111','1001','1001','1001','1001','1001','1111'],7:['1111','0001','0001','0010','0010','0100','0100'],'♥':['00000','01010','11111','11111','01110','00100','00000']};
+const CELLS=[];let span=0;
+for(const ch of '2027'){const g=FONT[ch];g.forEach((row,j)=>[...row].forEach((b,i)=>{if(b==='1')CELLS.push([span+i,j,'2027♥'.length&&ch==='♥'?RED:ch==='7'?'#9b7fd1':ch==='0'?'#54aeff':BLUE])}));span+=g[0].length+2}
+function marquee(now){
+  const w=run.clientWidth,h=run.clientHeight,d=devicePixelRatio||1;
+  if(run.width!==Math.round(w*d)){run.width=Math.round(w*d);run.height=Math.round(h*d)}
+  rx.setTransform(d,0,0,d,0,0);rx.clearRect(0,0,w,h);
+  const c=9,len=(span+2)*c,shift=(now*.035)%len;
+  for(let o=-shift;o<w;o+=len)for(const[i,j,col]of CELLS){rx.fillStyle=col;rx.fillRect(o+i*c,j*c+1,8,8)}
+}
+function frame(now){
+  marquee(now);
+  wx.clearRect(0,0,WW,WH);
+  for(const t of tiles){
+    t.v+=((t.on?1:0)-t.v)*.12;
+    const k=Math.abs(Math.cos(t.v*Math.PI)),w=(S-3)*Math.max(k,.04);
+    wx.drawImage(t.v>.5?t.m[(now/220|0)%3]:t.p,t.x+1.5+(S-3-w)/2,t.y+1.5,w,S-3);
+  }
+  x.clearRect(0,0,W,H);
+  if(now<heartUntil){
+    dots.forEach((d,i)=>{const p=heart(i/dots.length*Math.PI*2+now/2500);d.x+=(p.x-d.x)*.09;d.y+=(p.y-d.y)*.09});
+  }else{
+    let prev=now-last<1500&&finger?finger:{x:W/2+W*.44*Math.sin(now/1100),y:H/2+H*.45*Math.sin(now/1900+1)};
+    dots.forEach((d,i)=>{const k=i?.32:.14;d.x+=(prev.x-d.x)*k;d.y+=(prev.y-d.y)*k;prev=d});
+  }
+  // ไม่ให้จุดกะพริบทับตัวหนังสือ
+  const keep=[...document.querySelectorAll('h1,#count,#open,#hint span,#say.on'),...($('card').classList.contains('on')?[$('card').firstElementChild]:[])].map(el=>el.getBoundingClientRect());
+  for(const d of stars){
+    if((d.t+=d.sp)>=1||d.x>W||d.y>H)spawn(d);
+    if(keep.some(b=>d.x>b.left-12&&d.x<b.right+4&&d.y>b.top-12&&d.y<b.bottom+4))continue;
+    x.globalAlpha=Math.sin(Math.max(0,d.t)*Math.PI)*($('card').classList.contains('on')?.3:.85);sq(d.x,d.y,d.c);
+  }
+  x.globalAlpha=1;
+  dots.forEach(d=>sq(d.x,d.y,d.c));
+  sparks=sparks.filter(p=>p.l>0);
+  for(const p of sparks){p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.l-=.016;x.globalAlpha=Math.max(p.l,0);sq(p.x,p.y,p.c)}
+  pops=pops.filter(p=>p.l>0);
+  for(const p of pops){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.a+=.02;p.l-=.012;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(1.2,1.2);x.globalAlpha=Math.max(0,Math.min(1,p.l*2));
+    x.beginPath();DOODLE[p.k](x);if(p.k<2){x.fillStyle=p.c;x.fill()}x.strokeStyle=p.k<2?INK:p.c;x.lineWidth=p.k<2?1.8:2.6;x.lineCap=x.lineJoin='round';x.stroke();x.restore()}
+  x.globalAlpha=1;
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
