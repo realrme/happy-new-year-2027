@@ -67,18 +67,20 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
   <button id="open">Open me ♡</button>
 </header>
 <svg id="peek" viewBox="0 0 120 80" aria-hidden="true">
-  <g fill="#fffaf0" stroke="#1f3f8f" stroke-width="3">
-    <ellipse cx="42" cy="27" rx="10" ry="25" transform="rotate(-10 42 27)"/>
-    <ellipse cx="78" cy="27" rx="10" ry="25" transform="rotate(10 78 27)"/>
-    <ellipse cx="60" cy="74" rx="38" ry="32"/>
-  </g>
-  <g fill="#e58a6f"><ellipse cx="42" cy="26" rx="4" ry="15" transform="rotate(-10 42 26)"/><ellipse cx="78" cy="26" rx="4" ry="15" transform="rotate(10 78 26)"/><circle cx="34" cy="71" r="6"/><circle cx="86" cy="71" r="6"/></g>
-  <g id="eyes" fill="#1f3f8f"><circle cx="48" cy="62" r="5"/><circle cx="72" cy="62" r="5"/></g>
-  <path d="M55 71q5 5 10 0" fill="none" stroke="#1f3f8f" stroke-width="2.5" stroke-linecap="round"/>
-  <g transform="translate(86 45)"><g fill="#e3a21a" stroke="#1f3f8f" stroke-width="1.5"><circle cy="-6" r="5"/><circle cx="6" r="5"/><circle cy="6" r="5"/><circle cx="-6" r="5"/></g><circle r="4" fill="#c0452f"/></g>
+  <g fill="#fffaf0" stroke="#1f3f8f" stroke-width="6"><circle cx="60" cy="34" r="15"/><circle cx="41" cy="39" r="14"/><circle cx="79" cy="39" r="14"/><circle cx="28" cy="54" r="14"/><circle cx="92" cy="54" r="14"/><circle cx="25" cy="72" r="15"/><circle cx="95" cy="72" r="15"/><circle cx="60" cy="56" r="28"/><circle cx="42" cy="76" r="20"/><circle cx="78" cy="76" r="20"/></g>
+  <g fill="#fffaf0"><circle cx="60" cy="34" r="15"/><circle cx="41" cy="39" r="14"/><circle cx="79" cy="39" r="14"/><circle cx="28" cy="54" r="14"/><circle cx="92" cy="54" r="14"/><circle cx="25" cy="72" r="15"/><circle cx="95" cy="72" r="15"/><circle cx="60" cy="56" r="28"/><circle cx="42" cy="76" r="20"/><circle cx="78" cy="76" r="20"/></g>
+  <g fill="none" stroke="#1f3f8f" stroke-width="2" stroke-linecap="round" opacity=".45"><path d="M24 62q6-5 10 1M90 60q6-5 9 2M50 28q6-5 11 0M69 32q5-3 8 2"/></g>
+  <g fill="#f6cdb4" stroke="#1f3f8f" stroke-width="3"><ellipse cx="29" cy="59" rx="13" ry="7" transform="rotate(-20 29 59)"/><ellipse cx="91" cy="59" rx="13" ry="7" transform="rotate(20 91 59)"/></g>
+  <ellipse cx="60" cy="66" rx="26" ry="23" fill="#ffe6d2" stroke="#1f3f8f" stroke-width="3"/>
+  <g fill="#fffaf0" stroke="#1f3f8f" stroke-width="2.5"><circle cx="48" cy="46" r="8"/><circle cx="72" cy="46" r="8"/><circle cx="60" cy="43" r="10"/></g>
+  <g fill="none" stroke="#e3a21a" stroke-width="5" stroke-linecap="round"><path d="M38 45C25 32 9 41 15 52c4 7 13 3 10-3"/><path d="M82 45c13-13 29-4 23 7-4 7-13 3-10-3"/></g>
+  <g fill="#e58a6f"><circle cx="42" cy="71" r="5"/><circle cx="78" cy="71" r="5"/></g>
+  <g id="eyes" fill="#1f3f8f"><circle cx="50" cy="62" r="4.5"/><circle cx="70" cy="62" r="4.5"/></g>
+  <path d="M56 70l4 3 4-3M60 73v3" fill="none" stroke="#1f3f8f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(83 30)"><g fill="#e3a21a" stroke="#1f3f8f" stroke-width="1.5"><circle cy="-6" r="5"/><circle cx="6" r="5"/><circle cy="6" r="5"/><circle cx="-6" r="5"/></g><circle r="4" fill="#c0452f"/></g>
 </svg>
 <div id="line"></div>
-<section id="stage"><div id="hint"><span>tap anywhere ✨ and boop the bunny!</span></div></section>
+<section id="stage"><div id="hint"><span>tap anywhere ✨ and boop the sheep!</span></div></section>
 </main>
 <canvas id="c"></canvas>
 <div id="card"><div>
@@ -178,8 +180,8 @@ wall.addEventListener('pointerdown',e=>{const r=wall.getBoundingClientRect(),px=
 
 // เส้นดุ๊กดิ๊ก
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=1;setInterval(()=>$('noise').setAttribute('seed',k=k%3+1),220)}
-// แตะกระต่าย
-const WORDS=['boop!','hehe ♡','love you!','hug me?','yay 2027!','miss you~'];let wi=0,sayT;
+// แตะแกะ
+const WORDS=['boop!','hehe ^^','yay 2027!'];let wi=0,sayT;
 $('peek').addEventListener('pointerdown',()=>{
   const p=$('peek'),b=p.getBoundingClientRect(),say=$('say');
   p.classList.remove('hop');void p.getBoundingClientRect();p.classList.add('hop');
