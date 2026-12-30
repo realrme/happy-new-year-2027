@@ -60,7 +60,7 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 #wait.on{opacity:1;translate:-50% 0}
 .fall{position:fixed;z-index:10;width:14px;height:9px;background:#8fb060;border:1.5px solid #2f5233;border-radius:0 100% 0 100%;pointer-events:none}
 #card{padding:calc(env(safe-area-inset-top) + 62px) 14px 20px}
-#card>div{position:relative;align-self:flex-start;width:100%;max-width:360px;padding:38px 32px 36px;text-align:center;background:#fdfaf3;border-radius:10px;box-shadow:0 10px 30px #0004;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+#card>div{position:relative;align-self:flex-start;width:100%;max-width:360px;padding:38px 32px 36px;text-align:center;background:radial-gradient(#f7c3d055 4.5px,#0000 5px) 0 0/26px 26px,radial-gradient(#f7c3d055 4.5px,#0000 5px) 13px 13px/26px 26px,#fffafa;border-radius:10px;box-shadow:0 10px 30px #0004;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{scale:.7;opacity:0}}
 #stitch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #sticker{position:absolute;top:-54px;left:50%;translate:-50% 0;width:104px;height:70px;overflow:visible}
@@ -239,7 +239,7 @@ $('open').onclick=()=>{
 $('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('card').classList.remove('on')});
 
-// ขอบการ์ด: เจาะรูแล้วร้อยไหมพรมเป็นกากบาท
+// มุมการ์ด: เจาะรูแล้วร้อยไหมพรมเป็นกากบาท
 function stitch(){
   const box=$('card').firstElementChild,w=box.offsetWidth,h=box.offsetHeight,svg=$('stitch');
   if(!w)return;
@@ -251,15 +251,15 @@ function stitch(){
     const d=`M${pts[0]}L${pts[1]}M${pts[2]}L${pts[3]}`;
     yarn+=`<path d="${d}" stroke="#00000030" stroke-width="4.6" transform="translate(1 1.6)"/><path d="${d}" stroke="${col}" stroke-width="3.8"/><path d="${d}" stroke="${hi}" stroke-width="1.1" stroke-dasharray="1.5 3"/>`;
   };
-  // เส้นขอบพลิ้ว ๆ สีแดง
-  const m=17,step=13,nx=Math.round((w-2*m-52)/step),ny=Math.round((h-2*m-52)/step);let i=0;
-  for(let k=0;k<=nx;k++){const x=m+26+k*(w-2*m-52)/nx,o=Math.sin(k/nx*Math.PI*6)*4;X(x,m+o,4.2,'#b81f36','#e8677a',i++);X(x,h-m-o,4.2,'#b81f36','#e8677a',i++)}
-  for(let k=0;k<=ny;k++){const y=m+26+k*(h-2*m-52)/ny,o=Math.sin(k/ny*Math.PI*8)*4;X(m+o,y,4.2,'#b81f36','#e8677a',i++);X(w-m-o,y,4.2,'#b81f36','#e8677a',i++)}
-  // ดอกไม้ปักสี่มุม
-  [['#e3a21a','#ffd978'],['#2f7f9f','#7fc0d8'],['#6b8f4e','#a9c98a'],['#e58a6f','#f8bca9']].forEach(([c,hi],n)=>{
-    const cx=n%2?w-m-3:m+3,cy=n<2?m+3:h-m-3;
-    [[0,-2],[-1,-1],[0,-1],[1,-1],[-2,0],[-1,0],[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]].forEach(([a,b])=>X(cx+a*7,cy+b*7,2.8,c,hi,i++));
-    X(cx,cy,2.8,'#b81f36','#e8677a',i++);
+  // ปักเฉพาะสองมุมตรงข้ามกัน: บนซ้าย และ ล่างขวา
+  let i=0;
+  const flower=(cx,cy,c,hi)=>{[[0,-2],[-1,-1],[0,-1],[1,-1],[-2,0],[-1,0],[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]].forEach(([a,b])=>X(cx+a*7,cy+b*7,2.8,c,hi,i++));X(cx,cy,2.8,'#b81f36','#e8677a',i++)};
+  [[false,'#e3a21a','#ffd978','#2f7f9f','#7fc0d8'],[true,'#e58a6f','#f8bca9','#6b8f4e','#a9c98a']].forEach(([far,c,hi,c2,hi2])=>{
+    const P=(u,v)=>far?[w-u,h-v]:[u,v],m=15;
+    for(let k=2;k<=6;k++){const o=Math.sin(k*.9)*5;X(...P(m+k*12.5,m+o),4.2,'#b81f36','#e8677a',i++)}
+    for(let k=2;k<=10;k++){const o=Math.sin(k*.9)*5;X(...P(m+o,m+k*12.5),4.2,'#b81f36','#e8677a',i++)}
+    flower(...P(m+2,m+2),c,hi);
+    flower(...P(m+6*12.5+20,m+2),c2,hi2);
   });
   svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
   svg.innerHTML=`<filter id="fuzz" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><g fill="#5e4a38" stroke="#d9ccb8" stroke-width="1">${holes}</g><g fill="none" stroke-linecap="round" filter="url(#fuzz)">${yarn}</g>`;
