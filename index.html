@@ -60,13 +60,15 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 #wait.on{opacity:1;translate:-50% 0}
 .fall{position:fixed;z-index:10;width:14px;height:9px;background:#8fb060;border:1.5px solid #2f5233;border-radius:0 100% 0 100%;pointer-events:none}
 #card{padding:calc(env(safe-area-inset-top) + 62px) 14px 20px}
-#card>div{position:relative;align-self:flex-start;width:100%;max-width:360px;padding:38px 32px 36px;text-align:center;background:radial-gradient(#f2a9bd66 1px,#0000 1.6px) 0 0/12px 12px,radial-gradient(#f2a9bd66 1px,#0000 1.6px) 6px 6px/12px 12px,#fffbfb;border-radius:10px;box-shadow:0 10px 30px #0004;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+#card>div{position:relative;align-self:flex-start;width:100%;max-width:360px;padding:38px 24px 36px;text-align:center;background:radial-gradient(#f2a9bd4d .6px,#0000 1.1px) 0 0/11px 11px,radial-gradient(#f2a9bd4d .6px,#0000 1.1px) 5.5px 5.5px/11px 11px,#fffcfc;border-radius:10px;box-shadow:0 10px 30px #0004;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{scale:.7;opacity:0}}
 #stitch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #sticker{position:absolute;top:-54px;left:50%;translate:-50% 0;width:104px;height:70px;overflow:visible}
 #card .paper{position:relative;overflow:auto;max-height:calc(100dvh - 180px - env(safe-area-inset-top))}
 #card h2{font-size:20px;line-height:26px;color:#b81f36;white-space:pre-line;margin:0 0 8px;padding-top:6px}
-#card p{font-size:clamp(13px,1.95dvh,15px);line-height:1.65;white-space:pre-line;text-wrap:pretty}
+#card #msg{font-size:clamp(13px,1.95dvh,15px);line-height:1.65;letter-spacing:0}
+#card #msg span{display:block;white-space:pre-line}
+#card #msg span+span::before{content:'✕ ✕ ✕';display:block;font-size:8px;line-height:1;letter-spacing:2px;color:#e58a9d;margin:10px 0}
 #card small{display:block;margin-top:4px;font-size:15px;font-weight:700;color:#d39b0b;text-align:right}
 </style>
 </head>
@@ -106,11 +108,24 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 <script>
 // ===== Edit these 3 lines =====
 const TO = "แฮปปี้นิวเยียร์\nนะค้าบบ\u00a0บ\u00a0บ";
-const MESSAGE = "พี่ขอให้ 2O27 เป็นอีกปีที่ดีของน้องฟิวแล้วก็ครอบครัวนะคับ ได้ใช้ชีวิตเต็มที่ ทำทุกอย่างที่อยากทำ กินข้าวอร่อย นอนอุ่น\u00a0ๆ ได้ยิ้มเยอะ\u00a0ๆ\n\nเรื่องเรียนก็ขอให้ผ่านไปแบบไม่เหนื่อยมาก เจออุปสรรคอะไรก็ผ่านไปได้สบายบรื๋อ แต่ถ้าเจออะไรที่มันหนัก ฉันก็อยู่ข้าง\u00a0ๆ คุณเสมอแหละะ\u00a0ะ\n\nขอบคุณ '26 ที่ทำให้เราได้คุยกัน แล้วก็ดีใจกับทุกอย่างที่ทำให้เราได้รู้จักกันนะคับ";
+const MESSAGE = `พี่ขอให้ 2O27 เป็นอีกปีที่ดี
+ของน้องฟิวแล้วก็ครอบครัวนะคับ
+ได้ใช้ชีวิตเต็มที่ ทำทุกอย่างที่อยากทำ
+กินข้าวอร่อย นอนอุ่น ๆ ได้ยิ้มเยอะ ๆ
+
+เรื่องเรียนก็ขอให้ผ่านไป
+แบบไม่เหนื่อยมาก
+เจออุปสรรคอะไรก็ผ่านไปได้สบายบรื๋อ
+แต่ถ้าเจออะไรที่มันหนัก
+ฉันก็อยู่ข้าง ๆ คุณเสมอแหละะ ะ
+
+ขอบคุณ '26 ที่ทำให้เราได้คุยกัน
+แล้วก็ดีใจกับทุกอย่าง
+ที่ทำให้เราได้รู้จักกันนะคับ`;
 const FROM = "hny'27 :)";
 // ==============================
 const $=id=>document.getElementById(id);
-$('to').textContent=TO;$('msg').textContent=MESSAGE;$('from').textContent=FROM;
+$('to').textContent=TO;$('msg').replaceChildren(...MESSAGE.split('\n\n').map(t=>Object.assign(document.createElement('span'),{textContent:t})));$('from').textContent=FROM;
 $('sticker').innerHTML=$('peek').innerHTML.replace(/ id="eyes"/,'');
 
 function tick(){
