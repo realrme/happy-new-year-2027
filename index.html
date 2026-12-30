@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Happy New Year 2027</title>
 <meta name="claude:search" content="A mobile New Year greeting page with painted ceramic tiles above a full-screen pixel grid. Tap anywhere for pixel fireworks, drag to lead a pixel trail, and press the button to open a message while a small sheep peeks over a tiled border.">
-<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Mali:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 body{font-family:'Gaegu','Comic Sans MS',ui-rounded,cursive;background:#eff2ef;color:#1d2a4a;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -67,6 +67,17 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 #wait{position:absolute;z-index:11;left:50%;bottom:calc(100% + 6px);translate:-50% 8px;width:max-content;max-width:92vw;background:#fff;border:2.5px solid #1d2a4a;border-radius:22px 30px 24px 28px/28px 22px 30px 24px;padding:8px 18px;font-size:18px;font-weight:700;color:#1d2a4a;line-height:1.35;opacity:0;pointer-events:none;transition:.2s}
 #wait.on{opacity:1;translate:-50% 0}
 .fall{position:fixed;z-index:10;width:14px;height:9px;background:#8fb060;border:1.5px solid #2f5233;border-radius:0 100% 0 100%;pointer-events:none}
+#card{padding-top:calc(env(safe-area-inset-top) + 62px)}
+#card>div{position:relative;overflow:visible;max-height:none;display:flex;flex-direction:column;align-items:center;background:#fff6e4;padding:30px 12px 14px;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{scale:.7;opacity:0}}
+#sticker{position:absolute;top:-52px;left:50%;translate:-50% 0;width:104px;height:70px;overflow:visible}
+.tape{position:absolute;top:-10px;left:-10px;width:66px;height:22px;rotate:-32deg;background:repeating-linear-gradient(45deg,#e58a6faa 0 7px,#f6cdb4cc 7px 14px)}
+.tape.r{left:auto;right:-10px;rotate:32deg}
+#card .paper{width:100%;overflow:auto;max-height:calc(100dvh - 190px - env(safe-area-inset-top));box-shadow:none;border:2px dashed #e58a6f;border-radius:18px;padding:8px 10px;background:repeating-linear-gradient(#fffdf7 0 24px,#f1e3c8 24px 25px) local}
+#card .paper h2{font-size:20px;line-height:25px;color:#c0452f;white-space:pre-line;margin:0 0 4px}
+#card .paper p{font-size:clamp(13px,2dvh,15px);line-height:25px;letter-spacing:0;text-wrap:pretty;white-space:pre-line}
+#card .paper small{font-size:15px;font-weight:700;color:#d39b0b;text-align:right;margin-top:0}
+#card #close{font-family:inherit;font-size:15px;margin-top:10px;padding:4px 22px}
 </style>
 </head>
 <body>
@@ -75,7 +86,7 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 <main>
 <header>
   <canvas id="wall"></canvas>
-  <div id="title"><canvas id="run" aria-label="2027"></canvas><h1>Happy New Year,<br>nong <span style="color:#d39b0b">Anfield</span></h1></div>
+  <div id="title"><canvas id="run" aria-label="2027"></canvas><h1>Happy New Year,<br>Nong <span style="color:#d39b0b">Anfield</span></h1></div>
   <svg class="doodle" viewBox="0 0 170 16" aria-hidden="true"><path d="M4 10Q20 2 34 9T64 9T94 8T124 10T166 6" fill="none" stroke="#e58a6f" stroke-width="3.5" stroke-linecap="round"/></svg>
   <p class="sub" id="count"></p>
   <div id="lockbox" class="locked"><button id="open">Open me</button><svg id="vines" viewBox="0 0 210 88" aria-hidden="true"><path d="M4 62C-2 30 26 4 58 16S104 30 134 14S204 10 205 40" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M4 62C-2 30 26 4 58 16S104 30 134 14S204 10 205 40" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M205 40C212 70 180 88 148 74S98 62 70 76S8 88 4 62" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M205 40C212 70 180 88 148 74S98 62 70 76S8 88 4 62" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M30 9C52 24 24 56 46 80" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M30 9C52 24 24 56 46 80" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M178 8C154 28 190 52 164 80" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M178 8C154 28 190 52 164 80" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M4 62c-8 6 2 16 8 9M205 40c9-7-1-17-8-10" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M4 62c-8 6 2 16 8 9M205 40c9-7-1-17-8-10" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path transform="translate(14 34) rotate(-130) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(36 11) rotate(-70) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(84 23) rotate(50) scale(0.85)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(128 17) rotate(-100) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(186 18) rotate(-30) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(199 64) rotate(60) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(132 69) rotate(130) scale(0.85)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(62 78) rotate(100) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(20 75) rotate(150) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(37 46) rotate(190) scale(0.8)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(174 50) rotate(-10) scale(0.8)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><g transform="translate(52 14)"><g fill="#e58a6f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(170 12)"><g fill="#c0452f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(28 79)"><g fill="#e3a21a" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(189 71)"><g fill="#e58a6f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g class="pad" transform="translate(105 72)"><path d="M-7 0v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1d2a4a" stroke-width="3.5"/><rect x="-11" y="-1" width="22" height="18" rx="6" fill="#e3a21a" stroke="#1d2a4a" stroke-width="2.5"/><circle cy="6" r="2.8" fill="#1d2a4a"/><path d="M0 7v5" stroke="#1d2a4a" stroke-width="2.5" stroke-linecap="round"/></g></svg><div id="wait" role="status">Shh… not yet! 🌱<br>Wait until 00:00, 1 Jan 2027</div></div>
@@ -98,17 +109,20 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 </main>
 <canvas id="c"></canvas>
 <div id="card"><div>
-  <h2 id="to"></h2><p id="msg"></p><small id="from"></small>
-  <button id="close">Close</button>
+  <i class="tape"></i><i class="tape r"></i>
+  <svg id="sticker" viewBox="0 0 120 80" aria-hidden="true"></svg>
+  <div class="paper" lang="th"><h2 id="to"></h2><p id="msg"></p><small id="from"></small></div>
+  <button id="close">ปิดการ์ด</button>
 </div></div>
 <script>
 // ===== Edit these 3 lines =====
-const TO = "Happy New Year, sweetheart";
-const MESSAGE = "Thank you for adding so much color to my year.\nI hope the new one brings you good health\nand lots of reasons to smile.\nI can't wait to keep holding your hand.\nI love you.";
-const FROM = "from someone who always misses you";
+const TO = "แฮปปี้นิวเยียร์\nนะค้าบบ\u00a0บ\u00a0บ";
+const MESSAGE = "พี่ขอให้ 2027 เป็นอีกปีที่ดีของน้องฟิวแล้วก็ครอบครัวนะคับ ได้ใช้ชีวิตเต็มที่ ทำทุกอย่างที่อยากทำ กินข้าวอร่อย นอนอุ่น\u00a0ๆ ได้ยิ้มเยอะ\u00a0ๆ\n\nเรื่องเรียนก็ขอให้ผ่านไปแบบไม่เหนื่อยมาก เจออุปสรรคอะไรก็ผ่านไปได้สบายบรื๋อ แต่ถ้าเจออะไรที่มันหนัก ฉันก็อยู่ข้าง\u00a0ๆ คุณเสมอแหละะ\u00a0ะ\n\nขอบคุณ '26 ที่ทำให้เราได้คุยกัน แล้วก็ดีใจกับทุกอย่างที่ทำให้เราได้รู้จักกันนะคับ";
+const FROM = "hny'27 :)";
 // ==============================
 const $=id=>document.getElementById(id);
 $('to').textContent=TO;$('msg').textContent=MESSAGE;$('from').textContent=FROM;
+$('sticker').innerHTML=$('peek').innerHTML.replace(/ id="eyes"/,'');
 
 function tick(){
   const d=new Date(2027,0,1)-new Date();
