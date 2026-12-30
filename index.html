@@ -180,6 +180,8 @@ wall.addEventListener('pointerdown',e=>{const r=wall.getBoundingClientRect(),px=
 
 // เส้นดุ๊กดิ๊ก
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){let k=1;setInterval(()=>$('noise').setAttribute('seed',k=k%3+1),220)}
+// สุ่มสลับกระเบื้อง: เปิดแผ่นใหม่ 1 แผ่น แล้วปิดอีกแผ่น
+setInterval(()=>{const on=tiles.filter(t=>t.on),off=tiles.filter(t=>!t.on),pick=a=>a[Math.random()*a.length|0];if(off.length)pick(off).on=true;if(on.length)pick(on).on=false},1400);
 // แตะแกะ
 const WORDS=['boop!','hehe ^^','yay 2027!'];let wi=0,sayT;
 $('peek').addEventListener('pointerdown',()=>{
