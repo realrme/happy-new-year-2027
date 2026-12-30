@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Happy New Year 2027</title>
-<meta name="claude:search" content="A mobile New Year greeting page with painted ceramic tiles above a full-screen pixel grid. Tap anywhere for pixel fireworks, drag to lead a pixel trail, and press the button to open a message while a small bunny peeks over a tiled border.">
+<meta name="claude:search" content="A mobile New Year greeting page with painted ceramic tiles above a full-screen pixel grid. Tap anywhere for pixel fireworks, drag to lead a pixel trail, and press the button to open a message while a small sheep peeks over a tiled border.">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -53,6 +53,20 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 #say.on{opacity:1;translate:0 0}
 #title{position:relative;isolation:isolate}
 #run{position:absolute;left:-20px;top:50%;translate:0 -50%;width:calc(100% + 40px);height:66px;z-index:-1;opacity:.28}
+#lockbox{position:relative;width:210px;height:88px;margin:8px auto 0}
+#lockbox #open{position:absolute;left:20px;top:14px;width:170px;height:60px;margin:0;padding:0}
+#vines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;transition:opacity .9s,scale .9s}
+#lockbox:not(.locked) #vines{opacity:0;scale:1.35}
+#lockbox.locked #open{animation:none;background:#f3e3ae}
+#lockbox.locked #open:active{translate:none;box-shadow:4px 5px 0 #1d2a4a}
+#lockbox.shake{animation:shake .5s}
+@keyframes shake{20%{translate:-7px 0;rotate:-2deg}40%{translate:6px 0;rotate:2deg}60%{translate:-4px 0}80%{translate:3px 0}}
+#lockbox.shake .pad{animation:jig .5s}
+@keyframes jig{30%{rotate:-18deg}65%{rotate:14deg}}
+.pad{transform-box:fill-box;transform-origin:50% 0}
+#wait{position:absolute;z-index:11;left:50%;bottom:calc(100% + 6px);translate:-50% 8px;width:max-content;max-width:92vw;background:#fff;border:2.5px solid #1d2a4a;border-radius:22px 30px 24px 28px/28px 22px 30px 24px;padding:8px 18px;font-size:18px;font-weight:700;color:#1d2a4a;line-height:1.35;opacity:0;pointer-events:none;transition:.2s}
+#wait.on{opacity:1;translate:-50% 0}
+.fall{position:fixed;z-index:10;width:14px;height:9px;background:#8fb060;border:1.5px solid #2f5233;border-radius:0 100% 0 100%;pointer-events:none}
 </style>
 </head>
 <body>
@@ -64,7 +78,7 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
   <div id="title"><canvas id="run" aria-label="2027"></canvas><h1>Happy New Year,<br>nong <span style="color:#d39b0b">Anfield</span></h1></div>
   <svg class="doodle" viewBox="0 0 170 16" aria-hidden="true"><path d="M4 10Q20 2 34 9T64 9T94 8T124 10T166 6" fill="none" stroke="#e58a6f" stroke-width="3.5" stroke-linecap="round"/></svg>
   <p class="sub" id="count"></p>
-  <button id="open">Open me ♡</button>
+  <div id="lockbox" class="locked"><button id="open">Open me</button><svg id="vines" viewBox="0 0 210 88" aria-hidden="true"><path d="M4 62C-2 30 26 4 58 16S104 30 134 14S204 10 205 40" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M4 62C-2 30 26 4 58 16S104 30 134 14S204 10 205 40" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M205 40C212 70 180 88 148 74S98 62 70 76S8 88 4 62" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M205 40C212 70 180 88 148 74S98 62 70 76S8 88 4 62" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M30 9C52 24 24 56 46 80" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M30 9C52 24 24 56 46 80" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M178 8C154 28 190 52 164 80" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M178 8C154 28 190 52 164 80" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path d="M4 62c-8 6 2 16 8 9M205 40c9-7-1-17-8-10" fill="none" stroke="#2f5233" stroke-width="5.5" stroke-linecap="round"/><path d="M4 62c-8 6 2 16 8 9M205 40c9-7-1-17-8-10" fill="none" stroke="#6b8f4e" stroke-width="2.5" stroke-linecap="round"/><path transform="translate(14 34) rotate(-130) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(36 11) rotate(-70) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(84 23) rotate(50) scale(0.85)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(128 17) rotate(-100) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(186 18) rotate(-30) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(199 64) rotate(60) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(132 69) rotate(130) scale(0.85)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(62 78) rotate(100) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(20 75) rotate(150) scale(1)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(37 46) rotate(190) scale(0.8)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#7fa05a" stroke="#2f5233" stroke-width="1.6"/><path transform="translate(174 50) rotate(-10) scale(0.8)" d="M0 0C3-8 12-9 16-2C11 5 3 5 0 0Z" fill="#9bbb6a" stroke="#2f5233" stroke-width="1.6"/><g transform="translate(52 14)"><g fill="#e58a6f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(170 12)"><g fill="#c0452f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(28 79)"><g fill="#e3a21a" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g transform="translate(189 71)"><g fill="#e58a6f" stroke="#2f5233" stroke-width="1.2"><circle cy="-4.5" r="3.8"/><circle cx="4.5" r="3.8"/><circle cy="4.5" r="3.8"/><circle cx="-4.5" r="3.8"/></g><circle r="2.8" fill="#fff3c4"/></g><g class="pad" transform="translate(105 72)"><path d="M-7 0v-5a7 7 0 0 1 14 0v5" fill="none" stroke="#1d2a4a" stroke-width="3.5"/><rect x="-11" y="-1" width="22" height="18" rx="6" fill="#e3a21a" stroke="#1d2a4a" stroke-width="2.5"/><circle cy="6" r="2.8" fill="#1d2a4a"/><path d="M0 7v5" stroke="#1d2a4a" stroke-width="2.5" stroke-linecap="round"/></g></svg><div id="wait" role="status">Shh… not yet! 🌱<br>Wait until 00:00, 1 Jan 2027</div></div>
 </header>
 <svg id="peek" viewBox="0 0 120 80" aria-hidden="true">
   <g fill="#fffaf0" stroke="#1f3f8f" stroke-width="6"><circle cx="60" cy="34" r="15"/><circle cx="41" cy="39" r="14"/><circle cx="79" cy="39" r="14"/><circle cx="28" cy="54" r="14"/><circle cx="92" cy="54" r="14"/><circle cx="25" cy="72" r="15"/><circle cx="95" cy="72" r="15"/><circle cx="60" cy="56" r="28"/><circle cx="42" cy="76" r="20"/><circle cx="78" cy="76" r="20"/></g>
@@ -102,7 +116,20 @@ function tick(){
   const s=Math.floor(d/1000),p=n=>String(n).padStart(2,'0'),days=Math.floor(s/86400);
   $('count').textContent=`${days}d ${p(Math.floor(s/3600)%24)}:${p(Math.floor(s/60)%60)}:${p(s%60)} until 2027`;
 }
-tick();setInterval(tick,1000);
+// ล็อกปุ่มด้วยเถาวัลย์จนถึง 00:00 วันที่ 1 ม.ค. 2027 (เวลาของเครื่องที่เปิด)
+const locked=()=>new Date()<new Date(2027,0,1);
+const unlock=()=>{if(!locked()){$('lockbox').classList.remove('locked');$('wait').classList.remove('on')}};
+let waitT;
+function nope(){
+  const box=$('lockbox'),r=box.getBoundingClientRect();
+  box.classList.remove('shake');void box.offsetWidth;box.classList.add('shake');
+  $('wait').classList.add('on');clearTimeout(waitT);waitT=setTimeout(()=>$('wait').classList.remove('on'),2200);
+  for(let i=0;i<9;i++){
+    const l=document.createElement('i');l.className='fall';l.style.left=r.left+Math.random()*r.width+'px';l.style.top=r.top+20+Math.random()*40+'px';document.body.append(l);
+    l.animate([{transform:'none',opacity:1},{transform:`translate(${Math.random()*60-30}px,${70+Math.random()*60}px) rotate(${Math.random()*360}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'ease-in'}).onfinish=()=>l.remove();
+  }
+}
+tick();unlock();setInterval(()=>{tick();unlock()},1000);
 
 const cv=$('c'),x=cv.getContext('2d'),stage=$('stage'),wall=$('wall'),wx=wall.getContext('2d');
 const INK='#2a2a33',CREAM='#f3ead6',RED='#c0452f',YEL='#e3a21a',BLUE='#2f7f9e',NAVY='#1f2f6b',GRN='#5f7d5a';
@@ -174,7 +201,7 @@ function move(e){
   finger=p;last=performance.now();look(e.clientX,e.clientY);
 }
 // แตะตรงไหนก็มีพลุ ลากตรงไหนพิกเซลก็ตาม
-addEventListener('pointerdown',e=>{finger=null;move(e);burst(finger.x,finger.y);flipOne()});
+addEventListener('pointerdown',e=>{if(e.target.closest('#lockbox.locked'))return;finger=null;move(e);burst(finger.x,finger.y);flipOne()});
 addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse')move(e)});
 wall.addEventListener('pointerdown',e=>{const r=wall.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;for(const t of tiles)if(px>=t.x&&px<t.x+S&&py>=t.y&&py<t.y+S)t.on=!t.on});
 
@@ -192,6 +219,7 @@ $('peek').addEventListener('pointerdown',()=>{
 });
 
 $('open').onclick=()=>{
+  if(locked()){nope();return}
   $('card').classList.add('on');heartUntil=performance.now()+9000;last=-9999;
   tiles.forEach((t,i)=>setTimeout(()=>t.on=true,i*50));
   [0,300,600].forEach(d=>setTimeout(()=>burst(Math.random()*W,Math.random()*H*.7,36),d));
