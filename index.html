@@ -24,10 +24,6 @@ canvas#c{position:absolute;inset:0;width:100%;height:100%;z-index:1}
 #hint span{background:#f8f5eee6;padding:5px 12px;border-radius:999px}
 #card{position:fixed;inset:0;z-index:5;background:rgba(13,17,23,.2);display:none;align-items:flex-start;justify-content:center;padding:calc(env(safe-area-inset-top) + 16px) 20px}
 #card.on{display:flex}
-#card div{background:#fbf8f1;border:6px double #1f3f8f;border-radius:14px;padding:22px 18px;box-shadow:0 8px 30px #0003;max-width:360px;width:100%;text-align:center;max-height:54dvh;overflow:auto}
-#card h2{font-size:24px;margin-bottom:12px}
-#card p{font-size:14px;line-height:1.8;white-space:pre-line}
-#card small{display:block;margin-top:14px;color:#5b6478}
 body{background:#fff;touch-action:none}
 #stage{flex:1;height:auto;min-height:0;background:#f1f3f0 linear-gradient(#e7eae6 1px,transparent 1px) 0 0/10px 10px}
 #stage::after{content:'';display:block;position:absolute;inset:0;background:linear-gradient(90deg,#e7eae6 1px,transparent 1px) 0 0/10px 10px}
@@ -40,10 +36,6 @@ button{font-size:21px;font-weight:700;color:#1d2a4a;background:#ffd86b;border:3p
 #open{animation:wig 2.4s ease-in-out infinite}
 @keyframes wig{0%,70%,100%{rotate:0deg}76%{rotate:-4deg}82%{rotate:4deg}88%{rotate:-2deg}}
 button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
-#card div{border:3px solid #1d2a4a;border-radius:26px 44px 22px 40px/40px 22px 44px 26px;box-shadow:6px 8px 0 #1d2a4a44;padding:24px 12px}
-#card p{font-size:17px;line-height:1.5;letter-spacing:-.2px;text-wrap:balance}
-#card h2{font-size:28px;line-height:1.15}
-#card small{font-size:16px}
 #hint span{font-size:17px;border:2px solid #1d2a4a;border-radius:20px 12px 18px 10px/10px 18px 12px 20px}
 #peek{overflow:visible;cursor:pointer;filter:url(#boil)}
 #peek.hop{animation:hop .6s ease-out}
@@ -67,17 +59,15 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 #wait{position:absolute;z-index:11;left:50%;bottom:calc(100% + 6px);translate:-50% 8px;width:max-content;max-width:92vw;background:#fff;border:2.5px solid #1d2a4a;border-radius:22px 30px 24px 28px/28px 22px 30px 24px;padding:8px 18px;font-size:18px;font-weight:700;color:#1d2a4a;line-height:1.35;opacity:0;pointer-events:none;transition:.2s}
 #wait.on{opacity:1;translate:-50% 0}
 .fall{position:fixed;z-index:10;width:14px;height:9px;background:#8fb060;border:1.5px solid #2f5233;border-radius:0 100% 0 100%;pointer-events:none}
-#card{padding-top:calc(env(safe-area-inset-top) + 62px)}
-#card>div{position:relative;overflow:visible;max-height:none;display:flex;flex-direction:column;align-items:center;background:#fff6e4;padding:30px 12px 14px;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+#card{padding:calc(env(safe-area-inset-top) + 62px) 14px 20px}
+#card>div{position:relative;align-self:flex-start;width:100%;max-width:360px;padding:38px 32px 36px;text-align:center;background:#fdfaf3;border-radius:10px;box-shadow:0 10px 30px #0004;font-family:'Mali','Gaegu',cursive;animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
 @keyframes pop{from{scale:.7;opacity:0}}
-#sticker{position:absolute;top:-52px;left:50%;translate:-50% 0;width:104px;height:70px;overflow:visible}
-.tape{position:absolute;top:-10px;left:-10px;width:66px;height:22px;rotate:-32deg;background:repeating-linear-gradient(45deg,#e58a6faa 0 7px,#f6cdb4cc 7px 14px)}
-.tape.r{left:auto;right:-10px;rotate:32deg}
-#card .paper{width:100%;overflow:auto;max-height:calc(100dvh - 190px - env(safe-area-inset-top));box-shadow:none;border:2px dashed #e58a6f;border-radius:18px;padding:8px 10px;background:repeating-linear-gradient(#fffdf7 0 24px,#f1e3c8 24px 25px) local}
-#card .paper h2{font-size:20px;line-height:25px;color:#c0452f;white-space:pre-line;margin:0 0 4px}
-#card .paper p{font-size:clamp(13px,2dvh,15px);line-height:25px;letter-spacing:0;text-wrap:pretty;white-space:pre-line}
-#card .paper small{font-size:15px;font-weight:700;color:#d39b0b;text-align:right;margin-top:0}
-#card #close{font-family:inherit;font-size:15px;margin-top:10px;padding:4px 22px}
+#stitch{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#sticker{position:absolute;top:-54px;left:50%;translate:-50% 0;width:104px;height:70px;overflow:visible}
+#card .paper{position:relative;overflow:auto;max-height:calc(100dvh - 180px - env(safe-area-inset-top))}
+#card h2{font-size:20px;line-height:26px;color:#b81f36;white-space:pre-line;margin:0 0 8px;padding-top:6px}
+#card p{font-size:clamp(13px,1.95dvh,15px);line-height:1.65;white-space:pre-line;text-wrap:pretty}
+#card small{display:block;margin-top:4px;font-size:15px;font-weight:700;color:#d39b0b;text-align:right}
 </style>
 </head>
 <body>
@@ -109,15 +99,14 @@ button:active{translate:3px 4px;box-shadow:1px 1px 0 #1d2a4a}
 </main>
 <canvas id="c"></canvas>
 <div id="card"><div>
-  <i class="tape"></i><i class="tape r"></i>
+  <svg id="stitch" aria-hidden="true"></svg>
   <svg id="sticker" viewBox="0 0 120 80" aria-hidden="true"></svg>
   <div class="paper" lang="th"><h2 id="to"></h2><p id="msg"></p><small id="from"></small></div>
-  <button id="close">ปิดการ์ด</button>
 </div></div>
 <script>
 // ===== Edit these 3 lines =====
 const TO = "แฮปปี้นิวเยียร์\nนะค้าบบ\u00a0บ\u00a0บ";
-const MESSAGE = "พี่ขอให้ 2027 เป็นอีกปีที่ดีของน้องฟิวแล้วก็ครอบครัวนะคับ ได้ใช้ชีวิตเต็มที่ ทำทุกอย่างที่อยากทำ กินข้าวอร่อย นอนอุ่น\u00a0ๆ ได้ยิ้มเยอะ\u00a0ๆ\n\nเรื่องเรียนก็ขอให้ผ่านไปแบบไม่เหนื่อยมาก เจออุปสรรคอะไรก็ผ่านไปได้สบายบรื๋อ แต่ถ้าเจออะไรที่มันหนัก ฉันก็อยู่ข้าง\u00a0ๆ คุณเสมอแหละะ\u00a0ะ\n\nขอบคุณ '26 ที่ทำให้เราได้คุยกัน แล้วก็ดีใจกับทุกอย่างที่ทำให้เราได้รู้จักกันนะคับ";
+const MESSAGE = "พี่ขอให้ 2O27 เป็นอีกปีที่ดีของน้องฟิวแล้วก็ครอบครัวนะคับ ได้ใช้ชีวิตเต็มที่ ทำทุกอย่างที่อยากทำ กินข้าวอร่อย นอนอุ่น\u00a0ๆ ได้ยิ้มเยอะ\u00a0ๆ\n\nเรื่องเรียนก็ขอให้ผ่านไปแบบไม่เหนื่อยมาก เจออุปสรรคอะไรก็ผ่านไปได้สบายบรื๋อ แต่ถ้าเจออะไรที่มันหนัก ฉันก็อยู่ข้าง\u00a0ๆ คุณเสมอแหละะ\u00a0ะ\n\nขอบคุณ '26 ที่ทำให้เราได้คุยกัน แล้วก็ดีใจกับทุกอย่างที่ทำให้เราได้รู้จักกันนะคับ";
 const FROM = "hny'27 :)";
 // ==============================
 const $=id=>document.getElementById(id);
@@ -246,7 +235,36 @@ $('open').onclick=()=>{
   tiles.forEach((t,i)=>setTimeout(()=>t.on=true,i*50));
   [0,300,600].forEach(d=>setTimeout(()=>burst(Math.random()*W,Math.random()*H*.7,36),d));
 };
-$('close').onclick=()=>$('card').classList.remove('on');
+// แตะนอกการ์ดเพื่อปิด
+$('card').addEventListener('click',e=>{if(e.target===$('card'))$('card').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('card').classList.remove('on')});
+
+// ขอบการ์ด: เจาะรูแล้วร้อยไหมพรมเป็นกากบาท
+function stitch(){
+  const box=$('card').firstElementChild,w=box.offsetWidth,h=box.offsetHeight,svg=$('stitch');
+  if(!w)return;
+  let holes='',yarn='';
+  const rnd=(i,k)=>(Math.sin(i*12.9898+k*78.233)*43758.5453%1)*1.1;
+  const X=(cx,cy,r,col,hi,i)=>{
+    const pts=[[-r,-r],[r,r],[r,-r],[-r,r]].map(([a,b],k)=>[(cx+a+rnd(i,k)).toFixed(1),(cy+b+rnd(i,k+4)).toFixed(1)]);
+    holes+=pts.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="2.7"/>`).join('');
+    const d=`M${pts[0]}L${pts[1]}M${pts[2]}L${pts[3]}`;
+    yarn+=`<path d="${d}" stroke="#00000030" stroke-width="4.6" transform="translate(1 1.6)"/><path d="${d}" stroke="${col}" stroke-width="3.8"/><path d="${d}" stroke="${hi}" stroke-width="1.1" stroke-dasharray="1.5 3"/>`;
+  };
+  // เส้นขอบพลิ้ว ๆ สีแดง
+  const m=17,step=13,nx=Math.round((w-2*m-52)/step),ny=Math.round((h-2*m-52)/step);let i=0;
+  for(let k=0;k<=nx;k++){const x=m+26+k*(w-2*m-52)/nx,o=Math.sin(k/nx*Math.PI*6)*4;X(x,m+o,4.2,'#b81f36','#e8677a',i++);X(x,h-m-o,4.2,'#b81f36','#e8677a',i++)}
+  for(let k=0;k<=ny;k++){const y=m+26+k*(h-2*m-52)/ny,o=Math.sin(k/ny*Math.PI*8)*4;X(m+o,y,4.2,'#b81f36','#e8677a',i++);X(w-m-o,y,4.2,'#b81f36','#e8677a',i++)}
+  // ดอกไม้ปักสี่มุม
+  [['#e3a21a','#ffd978'],['#2f7f9f','#7fc0d8'],['#6b8f4e','#a9c98a'],['#e58a6f','#f8bca9']].forEach(([c,hi],n)=>{
+    const cx=n%2?w-m-3:m+3,cy=n<2?m+3:h-m-3;
+    [[0,-2],[-1,-1],[0,-1],[1,-1],[-2,0],[-1,0],[1,0],[2,0],[-1,1],[0,1],[1,1],[0,2]].forEach(([a,b])=>X(cx+a*7,cy+b*7,2.8,c,hi,i++));
+    X(cx,cy,2.8,'#b81f36','#e8677a',i++);
+  });
+  svg.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  svg.innerHTML=`<filter id="fuzz" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".6" numOctaves="2"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><g fill="#5e4a38" stroke="#d9ccb8" stroke-width="1">${holes}</g><g fill="none" stroke-linecap="round" filter="url(#fuzz)">${yarn}</g>`;
+}
+new ResizeObserver(stitch).observe($('card').firstElementChild);
 
 // พิกเซลกะพริบกระจายเต็มจอ
 const spawn=d=>Object.assign(d,{x:Math.random()*W,y:Math.random()*H,t:d.t===undefined?Math.random():0,sp:.003+Math.random()*.006,c:COL[Math.random()*COL.length|0]});
